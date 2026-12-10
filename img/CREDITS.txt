@@ -1,0 +1,36 @@
+Photos are from Wikimedia Commons (free licenses; see each file page for the author and license).
+Replace them with the shop's own product photos any time in Manage > Menu.
+
+img/menu/espresso.jpg  <-  File:Tazzina di caffè a Ventimiglia.jpg  https://commons.wikimedia.org/wiki/File:Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg
+img/menu/americano.jpg  <-  File:A cup of Americano in Lano Coffee (Palembang, SS).jpg  https://commons.wikimedia.org/wiki/File:A_cup_of_Americano_in_Lano_Coffee_(Palembang,_SS).jpg
+img/menu/cappuccino.jpg  <-  File:Latte art on cappuccino (Unsplash).jpg  https://commons.wikimedia.org/wiki/File:Latte_art_on_cappuccino_(Unsplash).jpg
+img/menu/cafe-latte.jpg  <-  File:Caffe Latte cup.jpg  https://commons.wikimedia.org/wiki/File:Caffe_Latte_cup.jpg
+img/menu/flat-white.jpg  <-  File:Flat white coffee with pretty feather pattern.jpg  https://commons.wikimedia.org/wiki/File:Flat_white_coffee_with_pretty_feather_pattern.jpg
+img/menu/spanish-latte.jpg  <-  File:Latte macchiato with coffee beans.jpg  https://commons.wikimedia.org/wiki/File:Latte_macchiato_with_coffee_beans.jpg
+img/menu/mocha.jpg  <-  File:Mocha - Garden Café Brighton 2023-12-30.jpg  https://commons.wikimedia.org/wiki/File:Mocha_-_Garden_Caf%C3%A9_Brighton_2023-12-30.jpg
+img/menu/caramel-macchiato.jpg  <-  File:Caramel macchiato Of Miss Lee Milky Tea (11772834143).jpg  https://commons.wikimedia.org/wiki/File:Caramel_macchiato_Of_Miss_Lee_Milky_Tea_(11772834143).jpg
+img/menu/iced-americano.jpg  <-  File:Iced coffee (Eiskaffee).jpg  https://commons.wikimedia.org/wiki/File:Iced_coffee_(Eiskaffee).jpg
+img/menu/iced-latte.jpg  <-  File:Vanilla Iced Latte - Caffè Nero 2025-08-09.jpg  https://commons.wikimedia.org/wiki/File:Vanilla_Iced_Latte_-_Caff%C3%A8_Nero_2025-08-09.jpg
+img/menu/iced-spanish-latte.jpg  <-  File:Es kopi susu Pangkalpinang 22 Juni 2018.jpg  https://commons.wikimedia.org/wiki/File:Es_kopi_susu_Pangkalpinang_22_Juni_2018.jpg
+img/menu/cold-brew.jpg  <-  File:Maple Cream Cold Brew - Trading Post Coffee Roasters 2026-07-16.jpg  https://commons.wikimedia.org/wiki/File:Maple_Cream_Cold_Brew_-_Trading_Post_Coffee_Roasters_2026-07-16.jpg
+img/menu/iced-mocha.jpg  <-  File:Iced Mocha - Granny's Café 2024-08-21.jpg  https://commons.wikimedia.org/wiki/File:Iced_Mocha_-_Granny%27s_Caf%C3%A9_2024-08-21.jpg
+img/menu/iced-caramel-macchiato.jpg  <-  File:Segelas kopi susu di Pangkalpinang Oktober 2022.jpg  https://commons.wikimedia.org/wiki/File:Segelas_kopi_susu_di_Pangkalpinang_Oktober_2022.jpg
+img/menu/coffee-tonic.jpg  <-  File:Espresso and tonic, COFFEE CITEN, Akiha, Niigata, Niigata, Japan, May 2023.jpg  https://commons.wikimedia.org/wiki/File:Espresso_and_tonic,_COFFEE_CITEN,_Akiha,_Niigata,_Niigata,_Japan,_May_2023.jpg
+img/menu/dirty-matcha.jpg  <-  File:Iced Hojicha Latte and Iced Matcha Latte - Rawlab Juice & Tea 2025-07-12.jpg  https://commons.wikimedia.org/wiki/File:Iced_Hojicha_Latte_and_Iced_Matcha_Latte_-_Rawlab_Juice_%26_Tea_2025-07-12.jpg
+img/menu/matcha-latte.jpg  <-  File:Matcha tea latte with rosetta latte art.jpg  https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg
+img/menu/hot-chocolate.jpg  <-  File:Hot chocolate with marshmellow.jpg  https://commons.wikimedia.org/wiki/File:Hot_chocolate_with_marshmellow.jpg
+img/menu/chai-latte.jpg  <-  File:Chai latte - Cafe Coho, Queens Road, Brighton 2024-03-06.jpg  https://commons.wikimedia.org/wiki/File:Chai_latte_-_Cafe_Coho,_Queens_Road,_Brighton_2024-03-06.jpg
+img/menu/iced-matcha.jpg  <-  File:ICED BLUEBERRY MATCHA - T @ The Dials 2025-07-18.jpg  https://commons.wikimedia.org/wiki/File:ICED_BLUEBERRY_MATCHA_-_T_@_The_Dials_2025-07-18.jpg
+img/menu/strawberry-milk.jpg  <-  File:ITA — Region Trentino-Südtirol — Provinz Bozen–Südtirol — Bezirksgemeinschaft Vinschgau — Gemeinde Martell — Hintermartell 199 — (Erdbeermilch garniert) 2024-07-15 Mattes.jpg  https://commons.wikimedia.org/wiki/File:ITA_%E2%80%94_Region_Trentino-S%C3%BCdtirol_%E2%80%94_Provinz_Bozen%E2%80%93S%C3%BCdtirol_%E2%80%94_Bezirksgemeinschaft_Vinschgau_%E2%80%94_Gemeinde_Martell_%E2%80%94_Hintermartell_199_%E2%80%94_(Erdbeermilch_garniert)_2024-07-15_Mattes.jpg
+img/menu/lemon-iced-tea.jpg  <-  File:Ice Tea (2571858493).jpg  https://commons.wikimedia.org/wiki/File:Ice_Tea_(2571858493).jpg
+img/menu/hot-tea.jpg  <-  File:Cup of tea at the Gorreana tea factory.jpg  https://commons.wikimedia.org/wiki/File:Cup_of_tea_at_the_Gorreana_tea_factory.jpg
+img/menu/calamansi-soda.jpg  <-  File:Calamansi juice (Filipino lemonade).jpg  https://commons.wikimedia.org/wiki/File:Calamansi_juice_(Filipino_lemonade).jpg
+img/menu/croissant.jpg  <-  File:Croissants au beurre (18953292873).jpg  https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg
+img/menu/ensaymada.jpg  <-  File:Filipino ensaymada.jpg  https://commons.wikimedia.org/wiki/File:Filipino_ensaymada.jpg
+img/menu/banana-bread.jpg  <-  File:Banana bread slices.jpg  https://commons.wikimedia.org/wiki/File:Banana_bread_slices.jpg
+img/menu/choc-chip-cookie.jpg  <-  File:6cookies.JPG  https://commons.wikimedia.org/wiki/File:6cookies.JPG
+img/menu/cheesecake.jpg  <-  File:Raised slice of cheesecake.jpg  https://commons.wikimedia.org/wiki/File:Raised_slice_of_cheesecake.jpg
+img/menu/cinnamon-roll.jpg  <-  File:Cinnamon Roll - Burnt, Poyser Street, London 2026-06-04.jpg  https://commons.wikimedia.org/wiki/File:Cinnamon_Roll_-_Burnt,_Poyser_Street,_London_2026-06-04.jpg
+img/menu/blueberry-muffin.jpg  <-  File:Blueberry muffin - Cosy Cottage 2025-04-21.jpg  https://commons.wikimedia.org/wiki/File:Blueberry_muffin_-_Cosy_Cottage_2025-04-21.jpg
+img/menu/ham-cheese-toastie.jpg  <-  File:Mmm... grilled ham n cheese (5696849258).jpg  https://commons.wikimedia.org/wiki/File:Mmm..._grilled_ham_n_cheese_(5696849258).jpg
+img/hero.jpg  <-  File:Barista prepares espresso at coffee shop.jpg  https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg

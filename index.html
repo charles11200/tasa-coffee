@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#231A14">
+<title>Tasa POS</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css?v=11">
+<link rel="stylesheet" href="css/app.css?v=11">
+</head>
+<body>
+
+<!-- Shown while the app connects to the database -->
+<div class="boot" id="boot" role="status">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 26h32v12a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z"/><path d="M44 30h3a6 6 0 0 1 0 12h-3"/></svg></div>
+  <div class="spinner" aria-hidden="true"></div>
+  <span id="bootMsg">Opening the register…</span>
+</div>
+
+<!-- ======================= SIGN IN ======================= -->
+<div class="app" id="screen-login" hidden>
+  <section class="hero" aria-label="Welcome">
+    <img class="hero-photo" src="img/hero.jpg" alt="" aria-hidden="true" onerror="this.remove()">
+    <div class="hero-scrim"></div>
+    <div class="brand">
+      <div class="logo" style="margin: 0;"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 26h32v12a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z"/><path d="M44 30h3a6 6 0 0 1 0 12h-3"/></svg></div>
+      <span class="brand-name" data-shop-name>Tasa Coffee</span>
+    </div>
+    <svg class="steam" width="90" height="70" viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+      <path d="M20 60c-10-14 10-20 0-36"/><path d="M45 60c-10-14 10-20 0-36"/><path d="M70 60c-10-14 10-20 0-36"/>
+    </svg>
+    <div class="hero-caption">
+      <div>
+        <p class="eyebrow" id="greeting">Good morning</p>
+        <p class="big">Freshly pulled, one cup at a time. Have a great shift.</p>
+      </div>
+      <div class="hero-clock num" id="heroClock" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <main class="signin">
+    <form class="signin-inner enter" id="signinForm" autocomplete="off">
+      <div>
+        <h1 class="title" style="font-size: 36px; line-height: 40px;">Sign in</h1>
+        <p class="subtitle" style="font-size: 16px; line-height: 24px; margin-top: 8px;">Pick your role, then enter your 4-digit PIN.</p>
+      </div>
+      <div class="staff" role="group" aria-label="Role" id="staffList"></div>
+      <div class="pin-wrap">
+        <div class="dots" id="dots" role="status" aria-live="polite"></div>
+        <p class="pin-msg" id="pinMsg" aria-live="assertive"></p>
+      </div>
+      <div class="keypad" id="keypad">
+        <button type="button" class="key">1</button><button type="button" class="key">2</button><button type="button" class="key">3</button>
+        <button type="button" class="key">4</button><button type="button" class="key">5</button><button type="button" class="key">6</button>
+        <button type="button" class="key">7</button><button type="button" class="key">8</button><button type="button" class="key">9</button>
+        <button type="button" class="key" data-clear aria-label="Clear PIN" style="font-size: 15px; font-family: var(--font-body); font-weight: 600;">Clear</button>
+        <button type="button" class="key">0</button>
+        <button type="button" class="key" data-del aria-label="Delete last digit">⌫</button>
+      </div>
+      <button type="submit" class="btn btn-primary" id="signinBtn">Sign in and open register</button>
+    </form>
+  </main>
+</div>
+
+<!-- ======================= APP SHELL ======================= -->
+<div class="app" id="screen-app" hidden>
+  <nav class="rail" aria-label="Main">
+    <div class="logo"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tasa Coffee"><path d="M12 26h32v12a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z"/><path d="M44 30h3a6 6 0 0 1 0 12h-3"/></svg></div>
+    <a class="rail-link" href="#/order" data-nav="order" id="navOrder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span id="navOrderLabel">Order</span></a>
+    <a class="rail-link" href="#/queue" data-nav="queue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Queue<span class="rail-dot num" id="queueDot" hidden></span></a>
+    <a class="rail-link" href="#/sales" data-nav="sales" id="navSales" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Sales</a>
+    <a class="rail-link" href="#/manage" data-nav="manage" id="navManage" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Manage</a>
+    <span class="rail-user" id="railUser" title=""></span>
+    <button type="button" class="rail-link lock" id="lockBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lock</button>
+  </nav>
+
+  <!-- ---------- ORDER ---------- -->
+  <main class="order-main" id="view-order" hidden>
+    <section class="content menu" aria-label="Menu">
+      <header class="page-header enter">
+        <div>
+          <h1 class="title" id="orderTitle">New order</h1>
+          <p class="subtitle" id="orderSubtitle"></p>
+        </div>
+        <button type="button" class="pill" id="availToggle" aria-pressed="false">Sold-out items</button>
+      </header>
+      <div class="avail-bar" id="availBar" hidden>
+        <span>Tap an item to mark it sold out or back in stock. Sold-out items can't be ordered.</span>
+        <button type="button" class="btn btn-dark btn-sm" id="availDone" style="min-height: 44px;">Done</button>
+      </div>
+      <div class="menu-tools">
+        <div class="cats" role="group" aria-label="Menu category" id="cats"></div>
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label for="menuSearch" class="sr-only">Search the menu</label>
+          <input id="menuSearch" type="search" placeholder="Search menu" autocomplete="off">
+        </div>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <button type="button" class="btn btn-primary cart-jump" id="cartJump" hidden><span id="cartJumpCount">View order</span><span class="num" id="cartJumpTotal"></span></button>
+    <aside class="ticket" aria-label="Current order" id="ticketPanel">
+      <div class="row" style="align-items: baseline;">
+        <h2 class="h2" style="font-size: 22px;">Order <span class="num" id="orderNo">#—</span></h2>
+        <span class="subtitle" style="margin: 0;" id="itemCount"></span>
+      </div>
+      <div class="segmented" role="group" aria-label="Order type" id="orderType">
+        <button type="button" data-type="dine" aria-pressed="true">Dine in</button>
+        <button type="button" data-type="take" aria-pressed="false">Take out</button>
+      </div>
+      <div class="field">
+        <label for="cup">Name on cup</label>
+        <input id="cup" type="text" placeholder="Ana" maxlength="30" autocomplete="off">
+      </div>
+      <div class="lines" id="lines"></div>
+      <dl class="totals num">
+        <dt>Subtotal (ex-VAT)</dt><dd id="net"></dd>
+        <dt>VAT 12%</dt><dd id="vat"></dd>
+      </dl>
+      <div class="grand">
+        <span style="font-weight: 600; font-size: 16px;">Total</span>
+        <span class="money-xl" id="total"></span>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-outline" id="clear" style="font-size: 15px;">Clear</button>
+        <a class="btn btn-primary charge" href="#/payment" id="chargeBtn"><span>Charge</span><span class="num" id="chargeTotal"></span></a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ---------- PAYMENT ---------- -->
+  <main class="content" id="view-payment" hidden>
+    <header class="page-header enter">
+      <div>
+        <h1 class="title">Payment</h1>
+        <p class="subtitle" id="paySubtitle"></p>
+      </div>
+      <a class="pill" href="#/order" style="display: flex; align-items: center;">Back to order</a>
+    </header>
+
+    <div class="panels">
+      <section class="card summary" aria-label="Order summary">
+        <h2 class="h2">Order summary</h2>
+        <div id="sumLines"></div>
+        <dl class="totals num">
+          <dt>Subtotal (ex-VAT)</dt><dd id="payNet"></dd>
+          <dt>VAT 12%</dt><dd id="payVat"></dd>
+        </dl>
+        <div class="grand"><span style="font-weight: 600; font-size: 16px;">Total</span><span class="money-xl" id="payTotal"></span></div>
+      </section>
+
+      <form class="card pay" aria-label="Take payment" id="payForm" novalidate>
+        <div class="segmented" role="group" aria-label="Payment method" id="methods">
+          <button type="button" data-method="cash" aria-pressed="true" style="min-height: 48px;">Cash</button>
+          <button type="button" data-method="ewallet" aria-pressed="false" style="min-height: 48px;">E-wallet QR</button>
+          <button type="button" data-method="card" aria-pressed="false" style="min-height: 48px;">Card</button>
+        </div>
+        <div class="due"><span style="font-size: 15px; color: var(--muted);">Amount due</span><span class="due-amount num" id="dueAmount"></span></div>
+
+        <div id="cashPanel" style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="field">
+            <label for="cash">Cash received</label>
+            <input id="cash" class="cash-input" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off">
+          </div>
+          <div class="quick" role="group" aria-label="Quick amounts" id="quick"></div>
+          <div class="change" id="changeBox" aria-live="polite">
+            <span style="font-size: 15px; font-weight: 600;" id="changeLabel">Change due</span>
+            <span class="change-amount num" id="changeAmount"></span>
+          </div>
+        </div>
+        <div class="alt-method" id="ewalletPanel" hidden>
+          <span>Show the shop's QR code to the customer, then confirm the reference number from their app.</span>
+          <img class="qr" id="qrImg" src="img/sample-qr.svg" alt="Shop e-wallet QR code">
+          <strong style="color: var(--ink);" id="ewalletName">GCash / Maya</strong>
+          <div class="field">
+            <label for="ewRef">Reference number</label>
+            <input id="ewRef" type="text" inputmode="numeric" placeholder="e.g. 1029 384 756" maxlength="40" autocomplete="off">
+          </div>
+        </div>
+        <div class="alt-method" id="cardPanel" hidden>
+          <div class="terminal">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+            <span>Ask the customer to tap or insert their card on the terminal.</span>
+          </div>
+          <div class="field">
+            <label for="cardRef">Approval code from the terminal slip (optional)</label>
+            <input id="cardRef" type="text" inputmode="numeric" placeholder="e.g. 482193" maxlength="20" autocomplete="off">
+          </div>
+        </div>
+
+        <p class="form-error" id="payError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary" id="complete">Complete payment and print receipt</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ---------- QUEUE ---------- -->
+  <main class="content" id="view-queue" hidden>
+    <header class="page-header enter">
+      <div>
+        <h1 class="title">Barista queue</h1>
+        <p class="subtitle" id="queueSummary">Loading orders…</p>
+      </div>
+      <span class="live" id="liveBadge"><i></i><span>Live</span></span>
+    </header>
+    <div class="board" id="board"></div>
+  </main>
+
+  <!-- ---------- SALES ---------- -->
+  <main class="content" id="view-sales" hidden>
+    <header class="page-header enter">
+      <div>
+        <h1 class="title" id="salesTitle">Sales today</h1>
+        <p class="subtitle" id="salesSubtitle"></p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+        <span class="tag" id="sampleTag" hidden>Sample data</span>
+        <button type="button" class="pill" id="exportCsv">Export CSV</button>
+        <div class="segmented" role="group" aria-label="Date range" id="range">
+          <button type="button" data-range="today" aria-pressed="true">Today</button>
+          <button type="button" data-range="7d" aria-pressed="false">7 days</button>
+          <button type="button" data-range="30d" aria-pressed="false">30 days</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="split">
+      <section class="card chart-card" aria-label="Sales chart">
+        <h2 class="h2" id="chartTitle">Sales by hour</h2>
+        <div class="plot" id="plot" role="img" aria-label=""></div>
+        <div class="hours" id="hours" aria-hidden="true"></div>
+        <p class="subtitle" style="margin-top: 16px; font-size: 13px;" id="chartNote"></p>
+      </section>
+      <div class="side">
+        <section class="card" aria-label="Top sellers" style="display: flex; flex-direction: column; gap: 14px;">
+          <h2 class="h2">Top sellers <span style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted);">units</span></h2>
+          <div id="top" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </section>
+        <section class="card" aria-label="Payment mix" style="display: flex; flex-direction: column; gap: 14px;">
+          <h2 class="h2">Payment mix</h2>
+          <div id="mix" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card" aria-label="Recent orders" style="display: flex; flex-direction: column; gap: 8px;">
+      <div class="row"><h2 class="h2">Recent orders</h2><span class="subtitle" style="margin: 0;" id="recentNote"></span></div>
+      <div class="table-wrap"><table class="orders" id="recent"></table></div>
+    </section>
+  </main>
+
+  <!-- ---------- MANAGE ---------- -->
+  <main class="content" id="view-manage" hidden>
+    <header class="page-header enter">
+      <div>
+        <h1 class="title">Manage</h1>
+        <p class="subtitle">Menu, staff and store details. Changes reach every register right away.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="Manage section" id="manageTabs">
+        <button type="button" data-tab="menu" aria-pressed="true">Menu</button>
+        <button type="button" data-tab="staff" aria-pressed="false">Staff</button>
+        <button type="button" data-tab="store" aria-pressed="false">Store</button>
+      </div>
+    </header>
+
+    <section id="tab-menu" class="card enter" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="row" style="flex-wrap: wrap;">
+        <div class="cats" role="group" aria-label="Filter by category" id="mCats"></div>
+        <button type="button" class="btn btn-primary btn-sm" id="addProduct">+ Add item</button>
+      </div>
+      <div class="manage-list" id="mProducts"></div>
+    </section>
+
+    <section id="tab-staff" class="card enter" style="display: flex; flex-direction: column; gap: 16px;" hidden>
+      <div class="row"><div><h2 class="h2">Staff</h2><p class="subtitle" style="margin: 4px 0 0;">Staff sign in by choosing their role (Admin, Cashier or Barista) and typing their PIN, so each PIN must be different within a role.</p></div><button type="button" class="btn btn-primary btn-sm" id="addStaff">+ Add staff</button></div>
+      <div class="manage-list" id="mStaff"></div>
+    </section>
+
+    <div id="tab-store" style="display: flex; flex-direction: column; gap: 20px;" hidden>
+      <form class="card enter" id="storeForm" style="display: flex; flex-direction: column; gap: 16px;">
+        <h2 class="h2">Store details <span style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted);">printed on receipts</span></h2>
+        <div class="form-grid">
+          <div class="field"><label for="sName">Store name</label><input id="sName" maxlength="60" required></div>
+          <div class="field"><label for="sTin">VAT Reg. TIN</label><input id="sTin" maxlength="30"></div>
+          <div class="field" style="grid-column: 1 / -1;"><label for="sAddr">Address</label><input id="sAddr" maxlength="200"></div>
+          <div class="field" style="grid-column: 1 / -1;"><label for="sFooter">Receipt message</label><input id="sFooter" maxlength="200"></div>
+          <div class="field"><label for="sEw">E-wallet name on the QR screen</label><input id="sEw" maxlength="40"></div>
+        </div>
+        <div class="field">
+          <label>E-wallet QR code</label>
+          <div class="photo-edit">
+            <img class="qr" id="sQrPreview" src="img/sample-qr.svg" alt="Current e-wallet QR code" style="width: 120px; height: 120px; padding: 6px;">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <span class="m-sub">Upload the QR from your GCash or Maya merchant account.</span>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <label class="btn btn-outline btn-sm file-btn">Upload QR<input type="file" id="sQrFile" accept="image/png,image/jpeg,image/webp"></label>
+                <button type="button" class="btn btn-outline btn-sm" id="sQrReset">Use sample</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dlg-actions" style="justify-content: flex-start;"><button type="submit" class="btn btn-primary btn-sm" style="flex: 0 0 auto; padding: 0 28px;">Save store details</button></div>
+      </form>
+
+      <section class="card danger-zone enter" style="display: flex; flex-direction: column; gap: 14px;">
+        <h2 class="h2">Sales data</h2>
+        <p class="subtitle" style="margin: 0;">The register came with 30 days of sample sales so the Sales screen has something to show. Clear it before the shop goes live.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="reseed">Reload sample sales</button>
+          <button type="button" class="btn btn-dark btn-sm" id="wipe">Clear all sales and go live</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ======================= DIALOGS ======================= -->
+<dialog id="receiptDlg" class="receipt-dlg" aria-labelledby="receiptTitle">
+  <div class="dlg">
+    <div class="success-head">
+      <div class="success-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+      <div>
+        <h2 class="h2" id="receiptTitle">Payment complete</h2>
+        <p class="subtitle" style="margin: 0;" id="receiptSub"></p>
+      </div>
+    </div>
+    <div class="receipt" id="receiptBody"></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="printAgain">Print receipt</button>
+      <button type="button" class="btn btn-primary btn-sm" id="receiptDone">New order</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="confirmDlg" aria-labelledby="confirmTitle">
+  <form class="dlg" method="dialog">
+    <h2 class="h2" id="confirmTitle"></h2>
+    <p class="subtitle" id="confirmText" style="margin: 0; font-size: 15px; line-height: 22px;"></p>
+    <div class="dlg-actions">
+      <button type="submit" value="cancel" class="btn btn-outline btn-sm">Cancel</button>
+      <button type="submit" value="ok" class="btn btn-primary btn-sm" id="confirmOk">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="productDlg" aria-labelledby="productTitle">
+  <form class="dlg" id="productForm" novalidate>
+    <h2 class="h2" id="productTitle">Edit item</h2>
+    <div class="field">
+      <label>Photo</label>
+      <div class="photo-edit">
+        <div class="m-thumb" id="pPhoto"></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <label class="btn btn-outline btn-sm file-btn">Upload photo<input type="file" id="pFile" accept="image/png,image/jpeg,image/webp"></label>
+          <button type="button" class="btn btn-outline btn-sm" id="pPhotoRemove">Remove</button>
+        </div>
+      </div>
+    </div>
+    <div class="field"><label for="pName">Name</label><input id="pName" maxlength="60" required></div>
+    <div class="form-grid">
+      <div class="field"><label for="pCat">Category</label><select id="pCat"></select></div>
+      <div class="field"><label for="pPrice">Price (₱, VAT included)</label><input id="pPrice" type="text" inputmode="decimal" required></div>
+    </div>
+    <div class="field">
+      <label id="pKindLabel">Tile style</label>
+      <div class="segmented" role="group" aria-labelledby="pKindLabel" id="pKind">
+        <button type="button" data-kind="hot" aria-pressed="true">Hot</button>
+        <button type="button" data-kind="iced" aria-pressed="false">Iced</button>
+        <button type="button" data-kind="pastry" aria-pressed="false">Pastry</button>
+      </div>
+    </div>
+    <button type="button" class="switch" role="switch" aria-checked="true" id="pAvail"><span class="knob"></span>Available to order</button>
+    <p class="form-error" id="productError" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-outline btn-sm" data-close>Cancel</button>
+      <button type="submit" class="btn btn-primary btn-sm" id="productSave">Save item</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="staffDlg" aria-labelledby="staffTitle">
+  <form class="dlg" id="staffForm" novalidate>
+    <h2 class="h2" id="staffTitle">Edit staff</h2>
+    <div class="form-grid">
+      <div class="field"><label for="stName">Name</label><input id="stName" maxlength="40" placeholder="Mika R." required></div>
+      <div class="field"><label for="stInit">Initials</label><input id="stInit" maxlength="3" placeholder="MR"></div>
+    </div>
+    <div class="field">
+      <label id="stRoleLabel">Role</label>
+      <div class="segmented" role="group" aria-labelledby="stRoleLabel" id="stRole">
+        <button type="button" data-role="cashier" aria-pressed="true">Cashier</button>
+        <button type="button" data-role="barista" aria-pressed="false">Barista</button>
+        <button type="button" data-role="manager" aria-pressed="false">Admin</button>
+      </div>
+      <span class="m-sub">Cashier: orders, payments and the queue. Barista: the queue and sold-out items. Admin: everything, including Sales and Manage.</span>
+    </div>
+    <div class="field">
+      <label id="stColorLabel">Badge color</label>
+      <div class="swatches" role="group" aria-labelledby="stColorLabel" id="stColor"></div>
+    </div>
+    <div class="field">
+      <label for="stPin" id="stPinLabel">4-digit PIN</label>
+      <input id="stPin" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" autocomplete="new-password">
+    </div>
+    <button type="button" class="switch" role="switch" aria-checked="true" id="stActive"><span class="knob"></span>Can sign in</button>
+    <p class="form-error" id="staffError" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-outline btn-sm" data-close>Cancel</button>
+      <button type="submit" class="btn btn-primary btn-sm">Save staff</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/app.js?v=11"></script>
+</body>
+</html>
